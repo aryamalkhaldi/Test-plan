@@ -18,6 +18,6 @@ class SessionRulesTest {
         boolean result = rules.isLateCancellation(now, start);
 
         // Assert
-        assertTrue(result, "Cancelling 3 hours before start should be late");
+        assertTrue(result, "cancelling 3 hours before start should be late ");
     }
 }
