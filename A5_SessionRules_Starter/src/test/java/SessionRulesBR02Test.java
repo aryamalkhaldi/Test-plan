@@ -14,4 +14,12 @@ public class SessionRulesBR02Test {
 
 	    assertEquals("TUTOR_NOT_VERIFIED", error.getCode());
 	}
+	@Test
+	void verifiedSubject_isAccepted() {
+	    SessionRules rules = new SessionRules();
+	    Set<String> verified = new HashSet<>(Arrays.asList("Java"));
+
+
+        rules.checkTutorVerified(verified, "Java");
+	}
 }
