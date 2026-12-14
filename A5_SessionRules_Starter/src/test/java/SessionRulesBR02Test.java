@@ -22,4 +22,11 @@ public class SessionRulesBR02Test {
 
         rules.checkTutorVerified(verified, "Java");
 	}
+	@Test
+	void subjectMatch_ignoresCase() {
+	    SessionRules rules = new SessionRules();
+	    Set<String> verified = new HashSet<>(Arrays.asList("Discrete"));
+
+	    rules.checkTutorVerified(verified, "DISCRETE");
+	}
 }
