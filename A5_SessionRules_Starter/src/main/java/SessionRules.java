@@ -31,6 +31,9 @@ public class SessionRules {
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
     public void checkTutorVerified(Set<String> verifiedSubjects, String subject) {
+    	if (verifiedSubjects.contains(subject)) {
+    	    return;
+    	}
     	throw new RuleViolationException("TUTOR_NOT_VERIFIED", "Tutor is not verified for this subject.");
     }
 
