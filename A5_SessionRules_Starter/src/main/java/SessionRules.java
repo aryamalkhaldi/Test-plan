@@ -13,10 +13,13 @@ public class SessionRules {
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
         return false; // stub
     }
-
+private static final int min_minutes=30; 
+private static final int max_minutes=120; 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
-        // stub
+    	if(minutes<min_minutes||minutes>max_minutes) {
+    	throw new RuleViolationException("INVALID_DURATION","must be 30 to 120 minutes");
+    	}
     }
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
