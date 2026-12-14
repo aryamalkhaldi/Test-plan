@@ -29,4 +29,16 @@ public class SessionRulesBR02Test {
 
 	    rules.checkTutorVerified(verified, "DISCRETE");
 	}
+	
+	@Test
+	void emptySubject_throwsIllegalArgument() {
+	    SessionRules rules = new SessionRules();
+	    Set<String> verified = new HashSet<>(Arrays.asList("Calculus"));
+
+	    try {
+	        rules.checkTutorVerified(verified, "");
+	        fail("An empty subject should throw IllegalArgumentException");
+	    } catch (IllegalArgumentException expected) {
+	    }
+	}
 }
