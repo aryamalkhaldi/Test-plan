@@ -1,3 +1,4 @@
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
@@ -24,7 +25,14 @@ private static final int max_minutes=120;
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
-        // stub
+        
+    	    if (Duration.between(now, start).toMinutes() < 120) {
+    	        throw new RuleViolationException(
+    	            "TOO_LATE",
+    	            "error , session must be booked at least 2 hours in advance "
+    	        );
+    	    
+    	}
     }
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
