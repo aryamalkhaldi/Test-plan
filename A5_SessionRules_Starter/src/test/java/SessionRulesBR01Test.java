@@ -116,4 +116,19 @@ public class SessionRulesBR01Test {
 	        () -> rules.checkNoOverlap(confirmed,
 	            newStart, newEnd));
 	}
+	
+	@Test
+	void validSessionWithoutOverlap_isAccepted() {
+	    SessionRules rules = new SessionRules();
+
+	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 10, 0);
+	    LocalDateTime end = start.plusHours(1);
+
+	    List<SessionRules.Slot> confirmed =
+	        Arrays.asList(new SessionRules.Slot(start, end));
+
+	    assertDoesNotThrow(() ->
+	        rules.checkNoOverlap(confirmed,
+	            end.plusHours(1), end.plusHours(2)));
+	}
 }
