@@ -78,4 +78,23 @@ public class SessionRulesBR01Test {
 
 	    assertEquals("SESSION_CONFLICT", error.getCode());
 	}
+	
+	
+	@Test
+	void sessionStartingJustBeforeExistingEnd_isRejected() {
+	    SessionRules rules = new SessionRules();
+
+	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 10, 0);
+	    LocalDateTime end = start.plusHours(1);
+
+	    List<SessionRules.Slot> confirmed =
+	        Arrays.asList(new SessionRules.Slot(start, end));
+
+	    RuleViolationException error =
+	        assertThrows(RuleViolationException.class,
+	            () -> rules.checkNoOverlap(confirmed,
+	                end.minusMinutes(1), end.plusHours(1)));
+
+	    assertEquals("SESSION_CONFLICT", error.getCode());
+	}
 }
