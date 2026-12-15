@@ -55,6 +55,11 @@ private static final int max_minutes=120;
 
     /** BR-01: the new session must not overlap a confirmed session. Error: SESSION_CONFLICT. */
     public void checkNoOverlap(List<Slot> confirmed, LocalDateTime newStart, LocalDateTime newEnd) {
+    	if (!newEnd.isAfter(newStart)) {
+            throw new IllegalArgumentException(
+                "End time must be after start time.");
+        }
+
         for (Slot slot : confirmed) {
             if (newStart.isBefore(slot.end()) &&
                 newEnd.isAfter(slot.start())) {
