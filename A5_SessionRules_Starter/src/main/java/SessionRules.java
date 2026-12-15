@@ -34,7 +34,15 @@ private static final int max_minutes=120;
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
     public void checkTutorVerified(Set<String> verifiedSubjects, String subject) {
-        // stub
+    	if (subject.isEmpty()) {
+    	    throw new IllegalArgumentException("Subject cannot be empty.");
+    	}
+    	for (String verifiedSubject : verifiedSubjects) {
+    	    if (verifiedSubject.equalsIgnoreCase(subject)) {
+    	        return;
+    	    }
+    	}
+    	throw new RuleViolationException("TUTOR_NOT_VERIFIED", "Tutor is not verified for this subject.");
     }
 
     /** BR-01: the new session must not overlap a confirmed session. Error: SESSION_CONFLICT. */
