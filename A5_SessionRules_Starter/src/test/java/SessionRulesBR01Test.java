@@ -15,7 +15,7 @@ public class SessionRulesBR01Test {
 	start.plusMinutes(10), end.minusMinutes(10)));
 	assertEquals("SESSION_CONFLICT", error.getCode());
 	}
-	
+	@Test
 	void sessionEndingExactlyAtExistingStart_isAccepted() {
 	    SessionRules rules = new SessionRules();
 
@@ -29,4 +29,22 @@ public class SessionRulesBR01Test {
 	        rules.checkNoOverlap(confirmed,
 	            start.minusHours(1), start));
 	}
+	@Test
+	void endBeforeStart_throwsIllegalArgument() {
+	    SessionRules rules = new SessionRules();
+
+	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 10, 0);
+	    LocalDateTime end = start.plusHours(1);
+
+	    List<SessionRules.Slot> confirmed =
+	        Arrays.asList(new SessionRules.Slot(start, end));
+
+	    LocalDateTime newStart = end.plusHours(2);
+	    LocalDateTime newEnd = end.plusHours(1);
+
+	    assertThrows(IllegalArgumentException.class,
+	        () -> rules.checkNoOverlap(confirmed,
+	            newStart, newEnd));
+	}
+	
 }
