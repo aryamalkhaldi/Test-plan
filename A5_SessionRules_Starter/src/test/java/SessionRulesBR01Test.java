@@ -97,4 +97,23 @@ public class SessionRulesBR01Test {
 
 	    assertEquals("SESSION_CONFLICT", error.getCode());
 	}
+	
+	
+	@Test
+	void endEqualsStart_throwsIllegalArgument() {
+	    SessionRules rules = new SessionRules();
+
+	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 10, 0);
+	    LocalDateTime end = start.plusHours(1);
+
+	    List<SessionRules.Slot> confirmed =
+	        Arrays.asList(new SessionRules.Slot(start, end));
+
+	    LocalDateTime newStart = end.plusHours(1);
+	    LocalDateTime newEnd = newStart;
+
+	    assertThrows(IllegalArgumentException.class,
+	        () -> rules.checkNoOverlap(confirmed,
+	            newStart, newEnd));
+	}
 }
