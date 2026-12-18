@@ -29,7 +29,7 @@ public class SessionRules {
 
         int total = bookedMinutes+newMinutes;
         if (total > 300){
-            throw new RuleViolationException("WEEKLY_LIMIT_EXCEEDED");
+            throw new RuleViolationException("WEEKLY_LIMIT_EXCEEDED", "Weekly Limit Exceeded");
         }
     }
 
