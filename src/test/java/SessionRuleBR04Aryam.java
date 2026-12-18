@@ -38,6 +38,13 @@ public class SessionRuleBR04Aryam {
 	    assertDoesNotThrow(() -> rules.checkNotice(now, start));
 
 	}
-	
+	@Test
+	public void startInThePast_isTooLate() {
+	    SessionRules rules = new SessionRules();
+	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 16, 0);
+	    LocalDateTime now = start.plusMinutes(30);
+	    RuleViolationException error = assertThrows(RuleViolationException.class, ()-> rules.checkNotice(now, start));
+	    assertEquals("TOO_LATE", error.getCode());
+	}
 	
 }
