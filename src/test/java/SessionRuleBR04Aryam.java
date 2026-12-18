@@ -14,7 +14,7 @@ public class SessionRuleBR04Aryam {
 		
 	}
 	@Test
-	void noticeOf1h59m_isTooLate() {
+	public void noticeOf1h59m_isTooLate() {
 	    SessionRules rules = new SessionRules();
 	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 16, 0);
 	    LocalDateTime now = start.minusMinutes(119);
@@ -23,7 +23,7 @@ public class SessionRuleBR04Aryam {
 	    assertEquals("TOO_LATE", error.getCode());
 	}
 	@Test
-	void noticeOfExactly2h_isAccepted() {
+	public void noticeOfExactly2h_isAccepted() {
 	    SessionRules rules = new SessionRules();
 	    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 16, 0);
 	    LocalDateTime now = start.minusMinutes(120);
