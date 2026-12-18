@@ -26,7 +26,11 @@ public class SessionRules {
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
     public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
-        // stub
+
+        int total = bookedMinutes+newMinutes;
+        if (total > 300){
+            throw new RuleViolationException("WEEKLY_LIMIT_EXCEEDED");
+        }
     }
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
