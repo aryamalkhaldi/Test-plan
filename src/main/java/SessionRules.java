@@ -20,6 +20,15 @@ public class SessionRules {
         // stub
     }
 
+   
+    private static final int min_minutes=30; 
+    private static final int max_minutes=120; 
+        /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
+        public void validateDuration(int minutes) {
+        	if(minutes<min_minutes||minutes>max_minutes) {
+        	throw new RuleViolationException("INVALID_DURATION","must be 30 to 120 minutes");
+        	}
+        }
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
     	    if (Duration.between(now, start).compareTo(Duration.ofHours(2)) < 0) {
@@ -30,7 +39,11 @@ public class SessionRules {
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
     public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
-        // stub
+
+        int total = bookedMinutes+newMinutes;
+        if (total > 300){
+            throw new RuleViolationException("WEEKLY_LIMIT_EXCEEDED", "Weekly Limit Exceeded");
+        }
     }
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
