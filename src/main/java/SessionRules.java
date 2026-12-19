@@ -1,3 +1,4 @@
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
@@ -14,6 +15,11 @@ public class SessionRules {
     return true;
 }
 
+    /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
+    public void validateDuration(int minutes) {
+        // stub
+    }
+
    
     private static final int min_minutes=30; 
     private static final int max_minutes=120; 
@@ -25,8 +31,11 @@ public class SessionRules {
         }
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
-        // stub
-    }
+    	    if (Duration.between(now, start).compareTo(Duration.ofHours(2)) < 0) {
+    	        throw new RuleViolationException("TOO_LATE", "Notice is too short");
+    	    }
+    	} 
+    
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
     public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
