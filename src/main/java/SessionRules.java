@@ -61,7 +61,7 @@ public class SessionRules {
     }
     throw new RuleViolationException("TUTOR_NOT_VERIFIED", "Tutor is not verified for this subject.");
 
-    
+    }
 
     /** BR-01: the new session must not overlap a confirmed session. Error: SESSION_CONFLICT. */
     public void checkNoOverlap(List<Slot> confirmed, LocalDateTime newStart, LocalDateTime newEnd) {
