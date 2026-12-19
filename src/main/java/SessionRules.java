@@ -19,11 +19,6 @@ public class SessionRules {
 
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
-    public void validateDuration(int minutes) {
-        // stub
-    }
-
-   
     private static final int min_minutes=30; 
     private static final int max_minutes=120; 
         /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
