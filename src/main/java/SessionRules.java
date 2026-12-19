@@ -1,7 +1,7 @@
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
-
+import java.time.Duration;
 /**
  * A5 Session Rules. Every method is an empty stub.
  * Do not write code here until a failing test asks for it (red, green, refactor).
@@ -11,8 +11,8 @@ public class SessionRules {
 
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
-        return true; // stub
-    }
+    return true;
+}
 
    
     private static final int min_minutes=30; 
@@ -39,8 +39,17 @@ public class SessionRules {
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
     public void checkTutorVerified(Set<String> verifiedSubjects, String subject) {
-        // stub
+    if (subject.isEmpty()) {
+        throw new IllegalArgumentException("Subject cannot be empty.");
     }
+    for (String verifiedSubject : verifiedSubjects) {
+        if (verifiedSubject.equalsIgnoreCase(subject)) {
+            return;
+        }
+    }
+    throw new RuleViolationException("TUTOR_NOT_VERIFIED", "Tutor is not verified for this subject.");
+}
+    
 
     /** BR-01: the new session must not overlap a confirmed session. Error: SESSION_CONFLICT. */
     public void checkNoOverlap(List<Slot> confirmed, LocalDateTime newStart, LocalDateTime newEnd) {
