@@ -16,7 +16,7 @@ public class SessionRules {
     return true;
 }
         
-}
+
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
